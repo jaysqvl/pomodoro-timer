@@ -17,7 +17,7 @@ test.each([
   ['pause', PauseButton],
   ['settings', SettingsButton],
 ])('%s control forwards button props and click handlers', (name, Component) => {
-  const onClick = jest.fn();
+  const onClick = vi.fn();
   const { rerender } = render(<Component aria-label={name} onClick={onClick} />);
   const button = screen.getByRole('button', { name });
   expect(button.querySelector('svg')).toHaveAttribute('viewBox', '0 0 24 24');
